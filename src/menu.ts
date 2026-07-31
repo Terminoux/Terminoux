@@ -1,0 +1,56 @@
+import { paint, Color, ColorFn } from './ansi.js';
+
+export interface MenuOptions {
+  items?: string[];
+  selectedIndex?: number;
+  activeColor?: ColorFn;
+}
+
+export interface SelectedItem {
+  index: number;
+  value: string;
+}
+
+export class Menu {
+  private items: string[];
+  private selectedIndex: number;
+  public activeColor: ColorFn;
+
+  constructor(options: MenuOptions = {}) {
+    this.items = options.items || [];
+    this.selectedIndex = options.selectedIndex || 0;
+    this.activeColor = options.activeColor || Color.cyan;
+  }
+
+  public up(): void {
+    if (this.selectedIndex > 0) {
+      this.selectedIndex--;
+    } else {
+      this.selectedIndex = this.items.length - 1;
+    }
+  }
+
+  public down(): void {
+    if (this.selectedIndex < this.items.length - 1) {
+      this.selectedIndex++;
+    } else {
+      this.selectedIndex = 0;
+    }
+  }
+
+  public render(): string {
+    return this.items.map((item, idx) => {
+      const isSelected = idx === this.selectedIndex;
+      const prefix = isSelected ? '> ' : '  ';
+      const line = `${prefix}${item}`;
+      return isSelected ? paint(line, Color.bold(), this.activeColor()) : line;
+    }).join('\n');
+  }
+
+  public getSelected(): SelectedItem {
+    return {
+      index: this.selectedIndex,
+      value: this.items[this.selectedIndex]
+    };
+  }
+}

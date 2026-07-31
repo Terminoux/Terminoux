@@ -1,0 +1,27 @@
+{
+  "name": "terminox",
+  "version": "1.0.0",
+  "description": "Interactive Terminal UI Library for Node.js",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node tests/test.js",
+    "demo": "npm run build && node examples/demo.js"
+  },
+  "keywords": [
+    "tui",
+    "terminal",
+    "cli",
+    "interface",
+    "interactive",
+    "ansi"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.1.2",
+    "typescript": "^7.0.2"
+  }
+}
