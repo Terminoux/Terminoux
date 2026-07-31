@@ -1,4 +1,4 @@
-import { paint, Color } from './ansi.js';
+import { paint, Color } from '../core/ansi.js';
 
 export interface TableOptions {
   headers?: string[];

@@ -1,4 +1,4 @@
-import { paint, Color, ColorFn } from './ansi.js';
+import { paint, Color, ColorFn } from '../core/ansi.js';
 
 export interface ProgressBarOptions {
   width?: number;
