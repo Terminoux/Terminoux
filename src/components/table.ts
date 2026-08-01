@@ -1,4 +1,6 @@
 import { paint, Color } from '../core/ansi.js';
+import { Component } from './base.js';
+import { stringLength } from '../utils/string.js';
 
 export interface TableOptions {
   headers?: string[];
@@ -6,24 +8,26 @@ export interface TableOptions {
   colWidths?: number[];
 }
 
-export class Table {
+export class Table extends Component {
   private headers: string[];
   private rows: string[][];
   private colWidths: number[];
 
   constructor(options: TableOptions = {}) {
+    super();
     this.headers = options.headers || [];
     this.rows = options.rows || [];
     this.colWidths = options.colWidths || [];
   }
 
   private calculateWidths(): number[] {
-    const widths = this.headers.map(h => h.length);
+    const widths = this.headers.map(h => stringLength(h));
     for (const row of this.rows) {
       for (let i = 0; i < row.length; i++) {
         const cellStr = String(row[i] || '');
-        if (cellStr.length > (widths[i] || 0)) {
-          widths[i] = cellStr.length;
+        const cellLen = stringLength(cellStr);
+        if (cellLen > (widths[i] || 0)) {
+          widths[i] = cellLen;
         }
       }
     }
@@ -40,7 +44,7 @@ export class Table {
     const drawRow = (row: string[], isHeader: boolean = false): string => {
       const formatted = row.map((cell, idx) => {
         const str = String(cell || '');
-        const pad = widths[idx] - str.length;
+        const pad = widths[idx] - stringLength(str);
         const padLeft = 1;
         const padRight = pad - padLeft;
         const cellContent = ' '.repeat(padLeft) + str + ' '.repeat(padRight);

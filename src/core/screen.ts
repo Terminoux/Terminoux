@@ -27,9 +27,13 @@ export class Screen {
 
   public write(text: string, x?: number, y?: number): void {
     if (x !== undefined && y !== undefined) {
-      process.stdout.write(Cursor.to(x, y));
+      const lines = text.split('\n');
+      lines.forEach((line, idx) => {
+        process.stdout.write(Cursor.to(x, y + idx) + line);
+      });
+    } else {
+      process.stdout.write(text);
     }
-    process.stdout.write(text);
   }
 
   public hideCursor(): void {

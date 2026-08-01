@@ -1,4 +1,5 @@
 import { paint, Color, ColorFn } from '../core/ansi.js';
+import { Component } from './base.js';
 
 export interface MenuOptions {
   items?: string[];
@@ -11,12 +12,13 @@ export interface SelectedItem {
   value: string;
 }
 
-export class Menu {
+export class Menu extends Component {
   private items: string[];
   private selectedIndex: number;
   public activeColor: ColorFn;
 
   constructor(options: MenuOptions = {}) {
+    super();
     this.items = options.items || [];
     this.selectedIndex = options.selectedIndex || 0;
     this.activeColor = options.activeColor || Color.cyan;

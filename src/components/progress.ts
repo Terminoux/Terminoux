@@ -1,4 +1,5 @@
 import { paint, Color, ColorFn } from '../core/ansi.js';
+import { Component } from './base.js';
 
 export interface ProgressBarOptions {
   width?: number;
@@ -7,13 +8,14 @@ export interface ProgressBarOptions {
   color?: ColorFn;
 }
 
-export class ProgressBar {
+export class ProgressBar extends Component {
   private width: number;
   private completeChar: string;
   private incompleteChar: string;
   private color: ColorFn;
 
   constructor(options: ProgressBarOptions = {}) {
+    super();
     this.width = options.width || 30;
     this.completeChar = options.completeChar || '█';
     this.incompleteChar = options.incompleteChar || '░';

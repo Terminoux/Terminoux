@@ -1,5 +1,5 @@
 import assert from 'assert';
-import { Color, paint, ProgressBar, Table, Menu } from '../dist/index.js';
+import { Color, paint, ProgressBar, Table, Menu, Box } from '../dist/index.js';
 
 console.log('Menjalankan pengujian unit Terminox...');
 
@@ -32,5 +32,48 @@ assert.strictEqual(menu.getSelected().index, 1, 'Index setelah down() harus 1');
 menu.up();
 assert.strictEqual(menu.getSelected().index, 0, 'Index setelah up() harus 0');
 console.log('✔ Menu sukses');
+
+// 5. Uji Box
+const box = new Box('Halo Dunia', { title: 'Test Box', borderStyle: 'round' });
+const renderedBox = box.render();
+assert.ok(renderedBox.includes('Halo Dunia'), 'Box harus berisi teks Halo Dunia');
+assert.ok(renderedBox.includes('Test Box'), 'Box harus berisi judul Test Box');
+console.log('✔ Box sukses');
+
+// 6. Uji Columns
+import { Columns } from '../dist/index.js';
+const col1 = new Box('Kolom Kiri');
+const col2 = new Box('Kolom Kanan');
+const columns = new Columns([col1, col2], { gap: 4 });
+const renderedCols = columns.render();
+assert.ok(renderedCols.includes('Kolom Kiri'), 'Columns harus merender Kolom Kiri');
+assert.ok(renderedCols.includes('Kolom Kanan'), 'Columns harus merender Kolom Kanan');
+console.log('✔ Columns sukses');
+
+// 7. Uji Spinner
+import { Spinner } from '../dist/index.js';
+const spinner = new Spinner({ text: 'Sedang memuat' });
+const renderedSpinner = spinner.render();
+assert.ok(renderedSpinner.includes('Sedang memuat'), 'Spinner harus menampilkan teks Sedang memuat');
+console.log('✔ Spinner sukses');
+
+// 8. Uji Tree
+import { Tree } from '../dist/index.js';
+const root = new Tree('Root');
+const child1 = root.add('Child 1');
+child1.add('Grandchild 1.1');
+root.add('Child 2');
+const renderedTree = root.render();
+assert.ok(renderedTree.includes('Root'), 'Tree harus merender Root');
+assert.ok(renderedTree.includes('Child 1'), 'Tree harus merender Child 1');
+assert.ok(renderedTree.includes('Grandchild 1.1'), 'Tree harus merender Grandchild');
+console.log('✔ Tree sukses');
+
+// 9. Uji Prompt
+import { Prompt } from '../dist/index.js';
+assert.strictEqual(typeof Prompt.ask, 'function', 'Prompt.ask harus bertipe function');
+assert.strictEqual(typeof Prompt.confirm, 'function', 'Prompt.confirm harus bertipe function');
+assert.strictEqual(typeof Prompt.secret, 'function', 'Prompt.secret harus bertipe function');
+console.log('✔ Prompt sukses');
 
 console.log('Semua pengujian unit berhasil lolos!');
