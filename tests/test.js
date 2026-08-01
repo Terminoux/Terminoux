@@ -76,4 +76,24 @@ assert.strictEqual(typeof Prompt.confirm, 'function', 'Prompt.confirm harus bert
 assert.strictEqual(typeof Prompt.secret, 'function', 'Prompt.secret harus bertipe function');
 console.log('✔ Prompt sukses');
 
+// 10. Uji wordWrap
+import { wordWrap, stripAnsi, paint, Color } from '../dist/index.js';
+
+// Plain text wrapping
+const wrap1 = wordWrap('Halo Dunia Yang Indah', 10);
+assert.strictEqual(wrap1, 'Halo Dunia\nYang Indah', 'Harus memotong teks pada spasi');
+
+// Wrap with ANSI escape sequence
+const coloredText = `Halo ${paint('Dunia', Color.red)} Yang Indah`;
+const wrap2 = wordWrap(coloredText, 10);
+assert.ok(stripAnsi(wrap2) === 'Halo Dunia\nYang Indah', 'Panjang terbungkus stripAnsi harus sama');
+assert.ok(wrap2.includes('\x1b[31mDunia'), 'Warna merah pada "Dunia" harus tetap ada');
+assert.ok(wrap2.endsWith('\x1b[0m'), 'Baris terakhir harus ditutup reset style');
+
+// Force-split word
+const wrap3 = wordWrap('Supercalifragilistic', 10);
+assert.strictEqual(wrap3, 'Supercalif\nragilistic', 'Harus memaksa potong kata jika melebihi batas');
+
+console.log('✔ wordWrap sukses');
+
 console.log('Semua pengujian unit berhasil lolos!');

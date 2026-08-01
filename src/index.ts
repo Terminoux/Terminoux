@@ -10,6 +10,7 @@ export { Columns } from './components/columns.js';
 export { Spinner } from './components/spinner.js';
 export { Tree } from './components/tree.js';
 export { Prompt } from './components/prompt.js';
+export { stripAnsi, stringLength, wordWrap } from './utils/string.js';
 export type { KeypressKey, KeypressCallback } from './core/input.js';
 export type { ProgressBarOptions } from './components/progress.js';
 export type { TableOptions } from './components/table.js';

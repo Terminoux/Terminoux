@@ -24,12 +24,13 @@ const items = [
   '4. Tree Layout Showcase',
   '5. Spinner Showcase',
   '6. Prompt Test (Interactive)',
-  '7. Ganti Warna Tema',
-  '8. Keluar'
+  '7. Word Wrap Showcase (Baru)',
+  '8. Ganti Warna Tema',
+  '9. Keluar'
 ];
 const menu = new Menu({ items });
 
-let mode = 'menu'; // 'menu', 'progress', 'table', 'box_cols', 'tree', 'spinner', 'prompt_test'
+let mode = 'menu'; // 'menu', 'progress', 'table', 'box_cols', 'tree', 'spinner', 'prompt_test', 'word_wrap'
 let progressValue = 0;
 let progressInterval = null;
 let selectedTheme = Color.cyan;
@@ -45,6 +46,9 @@ const table = new Table({
     ['3', 'UI Helper', 'Selesai', 'JavaScript']
   ]
 });
+
+// Import wordWrap helper for demo
+import { wordWrap } from '../dist/index.js';
 
 // Create Tree structure
 const rootDirectory = new Tree('📁 project-root', { lineColor: Color.yellow });
@@ -102,6 +106,27 @@ function draw() {
       screen.write(spinnerInstance.render(), 2, 6);
     }
     screen.write(paint('Tekan ESC untuk kembali.', Color.dim()), 2, 9);
+  } else if (mode === 'word_wrap') {
+    screen.write('Word Wrap Helper Showcase (Before vs After):', 2, 4);
+
+    const longText = `Ini adalah teks yang sangat panjang sekali ${paint('berwarna merah tebal', Color.bold(), Color.red())} dan ${paint('biru tipis', Color.blue())} yang melebihi batas lebar layar terminal.`;
+
+    const beforeBox = new Box(longText, {
+      title: 'Sebelum (Terpotong / Overflow)',
+      borderColor: Color.red,
+      width: 45
+    });
+
+    const wrappedText = wordWrap(longText, 41); // Adjust for padding
+    const afterBox = new Box(wrappedText, {
+      title: 'Sesudah (Terbungkus Rapi)',
+      borderColor: Color.green,
+      width: 45
+    });
+
+    const cols = new Columns([beforeBox, afterBox], { gap: 4 });
+    screen.write(cols.render(), 2, 6);
+    screen.write(paint('Tekan ESC untuk kembali.', Color.dim()), 2, 22);
   } else if (mode === 'prompt_test') {
     screen.write('Hasil Pengujian Prompt:', 2, 4);
     screen.write(promptOutput, 2, 6);
@@ -156,11 +181,14 @@ function startMainListener() {
           stopListening();
           runPromptTest();
         } else if (selected.index === 6) {
+          mode = 'word_wrap';
+          draw();
+        } else if (selected.index === 7) {
           // Toggle theme color
           selectedTheme = selectedTheme === Color.cyan ? Color.magenta : Color.cyan;
           menu.activeColor = selectedTheme;
           draw();
-        } else if (selected.index === 7) {
+        } else if (selected.index === 8) {
           exitDemo();
         }
       }
