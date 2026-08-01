@@ -3,12 +3,23 @@ import { paint, Color, ColorFn, Cursor } from '../core/ansi.js';
 
 export interface SpinnerOptions {
   frames?: string[];
+  preset?: keyof typeof SPINNER_PRESETS;
   interval?: number;
   color?: ColorFn;
   text?: string;
 }
 
+const SPINNER_PRESETS = {
+  dots: ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'],
+  line: ['-', '\\', '|', '/'],
+  circle: ['◐', '◓', '◑', '◒'],
+  clock: ['🕐', '🕑', '🕒', '🕓', '🕔', '🕕', '🕖', '🕗', '🕘', '🕙', '🕚', '🕛'],
+  arrows: ['←', '↖', '↑', '↗', '→', '↘', '↓', '↙']
+};
+
 export class Spinner extends Component {
+  public static PRESETS = SPINNER_PRESETS;
+
   private frames: string[];
   private currentFrame: number = 0;
   private color: ColorFn;
@@ -17,7 +28,8 @@ export class Spinner extends Component {
 
   constructor(options: SpinnerOptions = {}) {
     super();
-    this.frames = options.frames || ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧', '⠇', '⠏'];
+    const presetName = options.preset || 'dots';
+    this.frames = options.frames || SPINNER_PRESETS[presetName] || SPINNER_PRESETS.dots;
     this.interval = options.interval || 80;
     this.color = options.color || Color.cyan;
     this.text = options.text || 'Loading...';

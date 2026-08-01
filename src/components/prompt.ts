@@ -1,8 +1,10 @@
 import { listenInput } from '../core/input.js';
+import { paint, Color } from '../core/ansi.js';
 
 export interface PromptOptions {
   defaultValue?: string;
   mask?: string;
+  validate?: (val: string) => boolean | string;
 }
 
 export class Prompt {
@@ -16,9 +18,21 @@ export class Prompt {
 
       const stop = listenInput((str, key) => {
         if (key.name === 'return' || key.name === 'enter') {
+          const finalVal = input || defaultValue;
+          if (options.validate) {
+            const validationResult = options.validate(finalVal);
+            if (validationResult !== true) {
+              process.stdout.write('\n');
+              const errMsg = typeof validationResult === 'string' ? validationResult : 'Input tidak valid';
+              process.stdout.write(paint(`⚠ ${errMsg}\n`, Color.red()));
+              process.stdout.write(promptText);
+              input = '';
+              return;
+            }
+          }
           process.stdout.write('\n');
           stop();
-          resolve(input || defaultValue);
+          resolve(finalVal);
           return;
         }
 

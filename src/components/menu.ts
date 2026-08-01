@@ -40,6 +40,14 @@ export class Menu extends Component {
     }
   }
 
+  public selectIndex(idx: number): boolean {
+    if (idx >= 0 && idx < this.items.length) {
+      this.selectedIndex = idx;
+      return true;
+    }
+    return false;
+  }
+
   public render(): string {
     return this.items.map((item, idx) => {
       const isSelected = idx === this.selectedIndex;

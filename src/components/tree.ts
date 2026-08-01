@@ -28,12 +28,12 @@ export class Tree extends Component {
   }
 
   public render(width?: number): string {
-    return this.renderNode('', true).join('\n');
+    return this.renderNode('', true, width).join('\n');
   }
 
-  private renderNode(prefix: string, isLast: boolean): string[] {
+  private renderNode(prefix: string, isLast: boolean, width?: number): string[] {
     const lines: string[] = [];
-    const labelStr = typeof this.label === 'string' ? this.label : this.label.render(widthForComponent(this.label, prefix));
+    const labelStr = typeof this.label === 'string' ? this.label : this.label.render(widthForComponent(this.label, prefix, width));
     const labelLines = labelStr.split('\n');
 
     labelLines.forEach((line, index) => {
@@ -48,14 +48,15 @@ export class Tree extends Component {
     const childPrefix = prefix === '' ? '' : prefix + (isLast ? '    ' : '│   ');
     this.children.forEach((child, index) => {
       const childIsLast = index === this.children.length - 1;
-      lines.push(...child.renderNode(childPrefix, childIsLast));
+      lines.push(...child.renderNode(childPrefix, childIsLast, width));
     });
 
     return lines;
   }
 }
 
-function widthForComponent(comp: Component, prefix: string): number | undefined {
-  // If the parent has prefix, we subtract that prefix size (4 characters per depth level)
-  return undefined; // Let components calculate auto width or handle constraints
+function widthForComponent(comp: Component, prefix: string, totalWidth?: number): number | undefined {
+  if (totalWidth === undefined) return undefined;
+  const prefixLength = prefix.length + 4; // Tree markers are 4 characters wide
+  return Math.max(0, totalWidth - prefixLength);
 }
